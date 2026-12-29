@@ -20,7 +20,6 @@ All probes execute server-side on Cloudflare Workers (avoiding CORS issues and k
 ```bash
 pnpm install
 cp .dev.vars.example .dev.vars
-# Fill in JORBITES_HEALTH_API_KEY and optional read-only Turso tokens
 pnpm dev
 ```
 
