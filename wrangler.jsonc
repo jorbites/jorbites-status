@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jorbites-status",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "JORBITES_URL": "https://jorbites.com",
+    "BADGE_FORGE_URL": "https://badge-forge.fly.dev",
+    "JORBITES_NOTIFIER_URL": "https://jorbites-notifier.fly.dev",
+    "CMS_AUTH_URL": "https://jorbites-cms-auth.jbonetv5.workers.dev",
+    "KAFKARONI_STALE_HOURS": "24"
+  },
+  "routes": [
+    { "pattern": "status.jorbites.com", "custom_domain": true }
+  ]
+}

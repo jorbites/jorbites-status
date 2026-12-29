@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StatusDashboard from '../components/StatusDashboard';
+import { getCachedStatusSnapshot } from '../lib/cache';
+import { resolveRuntimeEnv } from '../lib/env';
+import { CACHE_TTL_SECONDS } from '../lib/probes';
+
+export const prerender = false;
+
+const env = await resolveRuntimeEnv();
+const { snapshot } = await getCachedStatusSnapshot(env);
+
+Astro.response.headers.set(
+  'Cache-Control',
+  `public, max-age=${CACHE_TTL_SECONDS}, s-maxage=${CACHE_TTL_SECONDS}`
+);
+---
+
+<Layout title="Jorbites Status">
+  <StatusDashboard client:load initialSnapshot={snapshot} />
+</Layout>

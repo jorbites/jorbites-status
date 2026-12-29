@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Graphite dark neutral ramp */
+  --color-surface-0: #0f0f10;
+  --color-surface-1: #141415;
+  --color-surface-2: #19191b;
+  --color-surface-3: #232325;
+
+  --color-ink-primary: #ededed;
+  --color-ink-secondary: #a1a1a6;
+  --color-ink-muted: #85858b;
+
+  /* Jorbites brand accent (#C5F0A4) */
+  --color-accent: #c5f0a4;
+  --color-accent-dim: #9fd17b;
+
+  /* Semantic tones tuned to Graphite */
+  --color-positive: #c5f0a4;
+  --color-warning: #d4a74a;
+  --color-negative: #e5484d;
+
+  --ease-observatory: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-1);
+    color: var(--color-ink-primary);
+  }
+
+  body {
+    background-color: var(--color-surface-1);
+    color: var(--color-ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid rgba(197, 240, 164, 0.5);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes observatory-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: observatory-enter 320ms var(--ease-observatory) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation: none;
+  }
+}

@@ -1,0 +1,21 @@
+# Core Jorbites Web App (protected GET /api/health)
+JORBITES_URL=https://jorbites.com
+JORBITES_HEALTH_API_KEY=your-jorbites-health-api-key
+
+# Microservices (URLs default from wrangler.jsonc; API keys are optional unless /health is gated)
+BADGE_FORGE_URL=https://badge-forge.fly.dev
+# BADGE_FORGE_API_KEY=
+
+JORBITES_NOTIFIER_URL=https://jorbites-notifier.fly.dev
+# JORBITES_NOTIFIER_API_KEY=
+
+CMS_AUTH_URL=https://jorbites-cms-auth.jbonetv5.workers.dev
+# CMS_AUTH_API_KEY=
+
+# Raspberry Pi Background Agents (read-only Turso tokens recommended)
+KAFKARONI_TURSO_URL=libsql://your-kafkaroni-db.turso.io
+KAFKARONI_TURSO_TOKEN=your-readonly-turso-token
+KAFKARONI_STALE_HOURS=24
+
+TAGATONI_TURSO_URL=libsql://your-tagatoni-db.turso.io
+TAGATONI_TURSO_TOKEN=your-readonly-turso-token
